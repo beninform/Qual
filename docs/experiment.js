@@ -309,19 +309,19 @@ let partBTrial = {
   		pagePrevText: 'Previous',		
 		pages: [
 			{
-				////////////////////////////////////////////////////////////
-				////////////////////////// section /////////////////////////
-				{
-					type: 'html',
-					html: `
-						<h2>Section OB - Open Questions B</h2>
-						<p>Responses will be transcribed. Use the controls here to indicate which probes are used.</p>
-						`,
-				},
 				////////////////////////////////////////////////////////////////////
 				////////////////////////// page ////////////////////////////////////
 				name: 'page1',
 				elements: [
+					////////////////////////////////////////////////////////////
+					////////////////////////// section /////////////////////////
+					{
+						type: 'html',
+						html: `
+							<h2>Section OB - Open Questions B</h2>
+							<p>Responses will be transcribed. Use the controls here to indicate which probes are used.</p>
+							`,
+					},
 						// --------------------------------------------------------
 					{
 						type: 'html',
