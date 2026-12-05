@@ -88,7 +88,7 @@ let partATrial = {
     type: jsPsychSurvey,
     min_width: "1100px",
   	survey_json: {
-  		title: 'Main questionnaire',
+  		// title: 'Main questionnaire',
   		completeText: 'Continue',
   		pageNextText: 'Continue',
   		pagePrevText: 'Previous',
@@ -100,7 +100,7 @@ let partATrial = {
 				elements: [
 					{
 						type: 'html',
-						html: '<h2>Section LA - General Impressions</h2>',
+						html: '<h3>Section LA - General Impressions</h3>',
 						name: 'notSaved',
 					},
 					{
@@ -173,7 +173,7 @@ let partATrial = {
   					{
   						type: 'html',
   						html: `
-  							<h2>Section OA - Open Questions A</h2>
+  							<h3>Section OA - Open Questions A</h3>
   							<p>Responses will be transcribed. Use the controls here to indicate which probes are used.</p>
   							<p>Draw attention to the user's response to the previous likert item.</p>
   							`,
@@ -244,8 +244,8 @@ let partATrial = {
 						type: 'html',
 						html: `
 							<p>Probes OA2</p>
-							<p>Here are all the tasks. Can you recall any positive or negative experiences?</p>
-							<p>Are there any that come to mind? Can we look at them?</p>
+							<p>(Show gallery) Here are all the tasks. Can you recall any positive or negative experiences?</p>
+							<p>Are there any tasks that come to mind? Can we look at them?</p>
 							`,
 						description: 'Show the full gallery and scroll left and right to show the set of thumbnails',
 						visibleIf: '{probe_OA2_YN} = "Yes"',
@@ -303,7 +303,7 @@ let partBTrial = {
     type: jsPsychSurvey,
     min_width: "1100px",
 	survey_json: {
-  		title: 'Main questionnaire',
+  		// title: 'Main questionnaire',
   		completeText: 'Continue',
   		pageNextText: 'Continue',
   		pagePrevText: 'Previous',		
@@ -311,23 +311,26 @@ let partBTrial = {
 			{
 				////////////////////////////////////////////////////////////////////
 				////////////////////////// page ////////////////////////////////////
-				name: 'page1',
+				name: 'page3',
 				elements: [
 					////////////////////////////////////////////////////////////
 					////////////////////////// section /////////////////////////
 					{
 						type: 'html',
 						html: `
-							<h2>Section OB - Open Questions B</h2>
-							<p>Responses will be transcribed. Use the controls here to indicate which probes are used.</p>
+							<h3>Section OB - Open Questions B</h3>
 							`,
 					},
 						// --------------------------------------------------------
 					{
 						type: 'html',
-						html: 'OB1 - Any harder than the rest?',
-						description: 'guidance',
-					},
+						html: `
+							<h4>OB1 - Any harder than the rest?</h4>
+							<p>Are there any that come to mind? Can we look at them?</p>
+							<p>Show the full gallery and scroll left and right to show the set of thumbnails</p>
+							<p>(do not dwell on this question - allow the user to say if any come to mind, without further prompting)</p>
+						`,
+					},		
 					{
 						type: 'radiogroup',
 						title: "Probe OB1?", 
@@ -338,14 +341,6 @@ let partBTrial = {
 							'No - already discussed',
 						]
 					},  
-					{
-						type: 'html',
-						html: `
-							<p>Are there any that come to mind? Can we look at them?</p>
-							`,
-						description: 'Show the full gallery and scroll left and right to show the set of thumbnails',
-						visibleIf: '{probe_OB1_YN} = "Yes"',
-					},
 					{
 						type: 'text',
 						name: 'TaskNosForOB1',
@@ -438,7 +433,7 @@ let partCTrial = {
 				////////////////////////// section /////////////////////////
 			{
 				type: 'html',
-				html: '<h2>Section OC - Open Questions C</h2>',
+				html: '<h3>Section OC - Open Questions C</h3>',
 				// name: 'notSaved',
 			},
 
@@ -451,12 +446,13 @@ let partCTrial = {
 				html: `
 					<p>OC1 - This is showing some tasks you did relatively quickly</p>
 					<p>Do you remember any of them?</p>
+					<p>(show Min button sub-gallery)</p>
 				`,
 			},
 			{
 				type: 'text',
 				name: 'TaskNosForOC1',
-				title: 'Task numbers for OC1 Min button sub-gallery',
+				title: 'Task numbers for OC1 faster task completion',
 				maxlength: 10,
 			},  
 			{
@@ -495,12 +491,14 @@ let partCTrial = {
 				html: `
 					<p>OC2 - Here are some you did relatively slowly</p>
 					<p>Do you remember any of them?</p>
+					<p>(show Max button sub-gallery)</p>
+					<p>(if three timeouts, consider UQ sub-gallery)</p>
 				`,
 			},
 			{
 				type: 'text',
 				name: 'TaskNosForOC2',
-				title: 'Task numbers for OC2 Max button sub-gallery (ignore timeouts - consider UQ)',
+				title: 'Task numbers for OC2 slower task completion',
 				maxlength: 10,
 			},  
 			{
@@ -516,7 +514,7 @@ let partCTrial = {
 			{
 				type: 'checkbox',
 				title: 'OC2 Probes',
-				description: 'description',
+				description: 'Are there any you can talk about? Anything that made them slower?',
 				name: 'OC2_probes',
 				visibleIf: '{probe_OC2_YN} = "Yes"',
 				choices: [
@@ -539,7 +537,7 @@ let partCTrial = {
 			{
 				type: 'html',
 				html: `
-					<p>OC3 - What do you think might have helped?</p>
+					<p>OC3 - What do you think might have helped with these slower ones?</p>
 				`,
 			},
 			{
@@ -755,7 +753,7 @@ let partDTrial = {
 				////////////////////////// section /////////////////////////
 			{
 				type: 'html',
-				html: '<h2>Section LD - Likert Items D</h2>',
+				html: '<h3>Section LD - Likert Items D</h3>',
 			},
 
 
