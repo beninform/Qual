@@ -467,7 +467,7 @@ let partCTrial = {
 				],
 				showOtherItem: true,
 				required: true,			
-			}
+			},
 
 
 
@@ -508,7 +508,7 @@ let partCTrial = {
 				],
 				showOtherItem: true,
 				required: true,			
-			}
+			},
 
 
 
@@ -543,7 +543,7 @@ let partCTrial = {
 				],
 				showOtherItem: true,
 				required: true,			
-			}
+			},
 
 
 
@@ -584,7 +584,7 @@ let partCTrial = {
 				],
 				showOtherItem: true,
 				required: true,			
-			}
+			},
 
 
 
@@ -601,7 +601,6 @@ let partCTrial = {
 				name: 'TaskNosForOC5',
 				title: 'Task numbers for OC5 Timeout (Max) sub-gallery',
 				maxlength: 10,
-				visibleIf: '{probe_OC5_YN} = "Yes"',
 			},  
 			{
 				type: 'radiogroup',
@@ -625,7 +624,7 @@ let partCTrial = {
 				],
 				showOtherItem: true,
 				required: true,			
-			}
+			},
 
 
 				// --------------------------------------------------------
@@ -641,7 +640,6 @@ let partCTrial = {
 				name: 'TaskNosForOC6',
 				title: 'Task numbers for OC6 Hard button sub-gallery',
 				maxlength: 10,
-				visibleIf: '{probe_OC6_YN} = "Yes"',
 			},  
 			{
 				type: 'radiogroup',
@@ -665,7 +663,7 @@ let partCTrial = {
 				],
 				showOtherItem: true,
 				required: true,			
-			}
+			},
 
 
 
