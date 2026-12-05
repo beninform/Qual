@@ -1,0 +1,80 @@
+
+:root {                /* colours */
+  --primary: #2563eb;  /* blue */
+  --text: #1f2937;
+  --bg: #f3f4f6;
+  --border: #d1d5db;  /* unchecked button circle border, grey */
+}
+
+/* Erase browser default spacing discrepancies */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; 
+  text-rendering: optimizeLegibility;
+}
+
+
+
+
+#likert-container {
+    width: fit-content;
+    min-width: 1024px;
+    margin: 24px auto;
+}
+
+.likert-scale {
+    display: grid;
+    grid-template-columns: repeat(11, 1fr);
+    border: 1px solid;
+    background-color: #f3f3f3;
+}
+
+.likert-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 36px;
+    border-right: 1px solid;
+    cursor: pointer;
+    user-select: none;
+    color: #333;
+    font-size: 14px;
+}
+
+.likert-box:last-child {
+    border-right: none;
+}
+
+.likert-box input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.likert-box span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+}
+
+.likert-box:hover span {
+    background-color: #fafafa;
+    color: #000;
+}
+
+.likert-box input[type="radio"]:checked + span {
+    background-color: #808080;
+    color: #fff;
+}
+
+.likert-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 6px;
+    font-size: 13px;
+    color: #222;
+}
