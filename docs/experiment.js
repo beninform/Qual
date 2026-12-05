@@ -184,7 +184,7 @@ let partATrial = {
 					{
 						type: 'text',
 						name: 'levelForLA5',
-						title: 'Level from Likert A5 (rules would/did help)',
+						title: 'Level from Likert LA5 (rules would/did help)',
 						maxlength: 10,
 					},  
 
@@ -225,7 +225,7 @@ let partATrial = {
 						// --------------------------------------------------------
 					{
 						type: 'html',
-						html: 'OB2 - On the whole, what was it like for you doing these tasks?',
+						html: 'OA2 - On the whole, what was it like for you doing these tasks?',
 						description: 'guidance',
 						// name: 'notSaved',
 						// choices: [],
