@@ -173,7 +173,7 @@ let partATrial = {
   					{
   						type: 'html',
   						html: `
-  							<h2>Section OA - Open Questions</h2>
+  							<h2>Section OA - Open Questions A</h2>
   							<p>Responses will be transcribed. Use the controls here to indicate which probes are used.</p>
   							<p>Draw attention to the user's response to the previous likert item.</p>
   							`,
@@ -309,6 +309,15 @@ let partBTrial = {
   		pagePrevText: 'Previous',		
 		pages: [
 			{
+				////////////////////////////////////////////////////////////
+				////////////////////////// section /////////////////////////
+				{
+					type: 'html',
+					html: `
+						<h2>Section OB - Open Questions B</h2>
+						<p>Responses will be transcribed. Use the controls here to indicate which probes are used.</p>
+						`,
+				},
 				////////////////////////////////////////////////////////////////////
 				////////////////////////// page ////////////////////////////////////
 				name: 'page1',
@@ -425,9 +434,13 @@ let partCTrial = {
     min_width: "1100px",
   	survey_json: {
 		elements: [
-
-
-
+				////////////////////////////////////////////////////////////
+				////////////////////////// section /////////////////////////
+			{
+				type: 'html',
+				html: '<h2>Section OC - Open Questions C</h2>',
+				// name: 'notSaved',
+			},
 
 
 
@@ -436,7 +449,8 @@ let partCTrial = {
 			{
 				type: 'html',
 				html: `
-					<p>OC1 - This is showing some you did relatively quickly</p>
+					<p>OC1 - This is showing some tasks you did relatively quickly</p>
+					<p>Do you remember any of them?</p>
 				`,
 			},
 			{
@@ -458,12 +472,15 @@ let partCTrial = {
 			{
 				type: 'checkbox',
 				title: 'OC1 Probes',
-				description: 'description',
+				description: 'Are there any you can talk about? Anything you recall about this that might have made it quicker to complete?',
 				name: 'OC1_probes',
 				visibleIf: '{probe_OC1_YN} = "Yes"',
 				choices: [
-					'booboobooboo',
-					'booboobooboo',
+					'Was it just an easier problem?', 
+					'If it was instant recognition, how do you think that worked?',
+					'Were the candidate rules helpful?',
+					'Were there any candidate rules that were close but wrong?',
+					'Did you feel like you became more familiar with the way the tasks worked? Did you get help on this one?',
 				],
 				showOtherItem: true,
 				required: true,			
@@ -476,8 +493,8 @@ let partCTrial = {
 			{
 				type: 'html',
 				html: `
-					<p>OC2 - title</p>
-					<p>subtitle</p>
+					<p>OC2 - Here are some you did relatively slowly</p>
+					<p>Do you remember any of them?</p>
 				`,
 			},
 			{
@@ -503,8 +520,13 @@ let partCTrial = {
 				name: 'OC2_probes',
 				visibleIf: '{probe_OC2_YN} = "Yes"',
 				choices: [
-					'booboobooboo',
-					'booboobooboo',
+					'Was it just a harder problem?',
+					'How many different ideas do you think you went through - even momentarily?',
+					'Were the candidate rules not helpful?',
+					'Would these candidate rules have been helpful?',
+					'Were the candidate rules all wrong? Did you feel like it was a new kind of problem?',
+					'Was it a longer or more tricky rule to write out?',
+					'Did something else happen (eg, interruption)?',
 				],
 				showOtherItem: true,
 				required: true,			
@@ -517,8 +539,7 @@ let partCTrial = {
 			{
 				type: 'html',
 				html: `
-					<p>OC3 - title</p>
-					<p>subtitle</p>
+					<p>OC3 - What do you think might have helped?</p>
 				`,
 			},
 			{
@@ -534,12 +555,14 @@ let partCTrial = {
 			{
 				type: 'checkbox',
 				title: 'OC3 Probes',
-				description: 'description',
+				description: 'What about candidate rules to assist with this task?',
 				name: 'OC3_probes',
 				visibleIf: '{probe_OC3_YN} = "Yes"',
 				choices: [
-					'booboobooboo',
-					'booboobooboo',
+					'Are these suggested rules helpful here?',
+					'(show rules) How are these helpful or unhelpful?',
+					'Are these AI suggestions reliable?',
+					'Are you concerned that AI suggestions might be a waste of time?',
 				],
 				showOtherItem: true,
 				required: true,			
@@ -552,8 +575,8 @@ let partCTrial = {
 			{
 				type: 'html',
 				html: `
-					<p>OC4 - title</p>
-					<p>subtitle</p>
+					<p>OC4 - This shows your skipped tasks (if any).</p>
+					<p>Do you remember them?</p>
 				`,
 			},
 			{
@@ -568,19 +591,22 @@ let partCTrial = {
 				name: 'probe_OC4_YN', 
 				choices: [
 					'Yes',
-					'No - NA',
+					'No - NA no skips',
 					'No - already discussed',
 				]
 			},  
 			{
 				type: 'checkbox',
 				title: 'OC4 Probes',
-				description: 'description',
+				description: 'Is there anything you recall about one of these that made you want to skip?',
 				name: 'OC4_probes',
 				visibleIf: '{probe_OC4_YN} = "Yes"',
 				choices: [
-					'booboobooboo',
-					'booboobooboo',
+					'Was it just a harder problem? Did you feel like it was a new kind of problem?',
+					'How did you use the time (x seconds) before skipping?',
+					'How many different ideas do you think you went through - even momentarily?',
+					'Are the candidate rules not helpful?',
+					'Are the candidate rules all wrong?',
 				],
 				showOtherItem: true,
 				required: true,			
@@ -592,8 +618,8 @@ let partCTrial = {
 			{
 				type: 'html',
 				html: `
-					<p>OC5 - title</p>
-					<p>subtitle</p>
+					<p>OC5 - This shows your timeout tasks (if any)</p>
+					<p>Do you remember them?</p>
 				`,
 			},
 			{
@@ -608,7 +634,7 @@ let partCTrial = {
 				name: 'probe_OC5_YN', 
 				choices: [
 					'Yes',
-					'No - NA',
+					'No - NA, no timeouts',
 					'No - already discussed',
 				]
 			},  
@@ -619,8 +645,11 @@ let partCTrial = {
 				name: 'OC5_probes',
 				visibleIf: '{probe_OC5_YN} = "Yes"',
 				choices: [
-					'booboobooboo',
-					'booboobooboo',
+					'Did you feel like it was a new kind of problem?',
+					'Was it too technical? Too much counting involved?',
+					'Did you lose track? Too many different ideas to go through?',
+					'Was it just a much harder problem?',
+					'Are the candidate rules not helpful?',
 				],
 				showOtherItem: true,
 				required: true,			
@@ -631,8 +660,8 @@ let partCTrial = {
 			{
 				type: 'html',
 				html: `
-					<p>OC6 - title</p>
-					<p>subtitle</p>
+					<p>OC6 - This shows the tasks people found too difficult in a previous study.</p>
+					<p>Do you remember these?</p>
 				`,
 			},
 			{
@@ -654,12 +683,17 @@ let partCTrial = {
 			{
 				type: 'checkbox',
 				title: 'OC6 Probes',
-				description: 'description',
+				description: 'Can we look into how you did on these compared to your other tasks?',
 				name: 'OC6_probes',
 				visibleIf: '{probe_OC6_YN} = "Yes"',
 				choices: [
-					'booboobooboo',
-					'booboobooboo',
+					'[wAI] [incorrect/skip/timeout] Were the AI rules all wrong?',
+					'[wAI] [correct] Do you think the AI rules helped?',
+					'Did they make a decisive difference?',
+					'[nAI] [incorrect/skip/timeout] Would these AI rules have helped?',
+					'[nAI] [correct] Do you think the AI rules would have helped? How?',
+					'[correct] [show their UQ timings] What do you think about these timing comparisons?',
+					'[skipped] [show their LQ timings] What do you think about these timing comparisons?',
 				],
 				showOtherItem: true,
 				required: true,			
@@ -671,8 +705,7 @@ let partCTrial = {
 			{
 				type: 'html',
 				html: `
-					<p>OC7 - title</p>
-					<p>subtitle</p>
+					<p>OC7 - How did the time pressure influence the way you approached the problems?</p>
 				`,
 			},
 			{
@@ -688,12 +721,15 @@ let partCTrial = {
 			{
 				type: 'checkbox',
 				title: 'OC7 Probes',
-				description: 'description',
+				description: 'Without the time pressure, what would you have done differently? Why?',
 				name: 'OC7_probes',
 				visibleIf: '{probe_OC7_YN} = "Yes"',
 				choices: [
-					'booboobooboo',
-					'booboobooboo',
+					'Would you have just kept on trying for much longer?',
+					'Would it make little difference?',
+					'Did you use the candidate rules to save time?',
+					'Did the time pressure distract from your focus?',
+					'Did the time pressure add to your focus?',
 				],
 				showOtherItem: true,
 				required: true,			
@@ -715,6 +751,15 @@ let partDTrial = {
     min_width: "1100px",
   	survey_json: {
 		elements: [
+				////////////////////////////////////////////////////////////
+				////////////////////////// section /////////////////////////
+			{
+				type: 'html',
+				html: '<h2>Section LD - Likert Items D</h2>',
+			},
+
+
+				// --------------------------------------------------------
 			{
 				type: 'rating',
 				name: 'likert_LD1n',
