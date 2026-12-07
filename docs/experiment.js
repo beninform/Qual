@@ -5,6 +5,11 @@ let tid = 'wcr';
 let pid = 'pia';
 let participantId = uid;
 let dataPipeExperimentId = 'zz01';
+let userEnteredTid = '';  // type ID (study arm, with or without candidate rules) - ncr or wcr
+let userEnteredUid = '';  // user (prolific) ID - alphanumeric string
+let userEnteredIid = '';  // investigator ID - two-character code
+
+
 let jsPsych = initJsPsych();
 let timeline = [];
 
@@ -20,7 +25,7 @@ let welcomeTrial = {
     stimulus: capText.welcomeText,
     choices: ['Continue']	
 };
-timeline.push(welcomeTrial);
+// timeline.push(welcomeTrial);
 
 
 
@@ -39,7 +44,7 @@ let startTrial = {
 				title: "Participant code", 
 				placeholder: 'Prolific ID',
 				size: 30,
-				isRequired: true,
+				// isRequired: true,
 			}, 
 			{
 				type: 'radiogroup',
@@ -54,7 +59,7 @@ let startTrial = {
 				name: "investigatorId",
 				title: "Investigator",
 				size: 20,
-				isRequired: true,
+				// isRequired: true,
 				choices: ["AW", "II", "BW", "I4", "I5"]
 			},
 			// {
@@ -74,6 +79,18 @@ let startTrial = {
     on_load: function() {
         setFavicon();
     },
+    on_finish: function() {
+        let responseObj = jsPsych.data.get().last(1).trials[0].response;
+        userEnteredUid = responseObj.prolificId;
+        userEnteredTid = responseObj.studyArm;
+        userEnteredIid = responseObj.investigatorId;
+        console.log('userEnteredUid (prolific):', userEnteredUid);
+        console.log('userEnteredTid (study arm):', userEnteredTid);
+        console.log('userEnteredIid (investigtr):', userEnteredIid);
+
+        document.removeEventListener('keydown', window.tabToggleListener);
+    }
+
 };
 timeline.push(startTrial);
 
@@ -89,11 +106,11 @@ let partATrial = {
     min_width: "1100px",
   	survey_json: {
   		// title: 'Main questionnaire',
-  		completeText: 'Continue',
-  		pageNextText: 'Continue',
-  		pagePrevText: 'Previous',
-  		pages: [
-  			{
+  		// completeText: 'Continue',
+  		// pageNextText: 'Continue',
+  		// pagePrevText: 'Previous',
+  		// pages: [
+  			// {
 				////////////////////////////////////////////////////////////////////
 				////////////////////////// page ////////////////////////////////////
   				name: 'page1',
@@ -146,7 +163,7 @@ let partATrial = {
 					{
 						type: 'rating',
 						name: 'likert_A5',
-						title: 'LA5 - Assistance from an AI opinion would/did help',
+						title: 'LA5 - Assistance from an AI opinion would have helped',
 						description: 'pick a level from the scale',
 						minRateDescription: 'Strongly disagree',
 						maxRateDescription: 'Strongly Agree',
@@ -155,18 +172,18 @@ let partATrial = {
 					}, 						
 					{
 						type: 'html',
-						html: 'Note this last Likert item value before continuing - you will refer to it on the next page.',
+						html: 'Note this last Likert item value before continuing - you will refer to it for the next section.',
 						name: 'notSaved',
 					},
-				]
+			// 	]
 
 
-  			},
-  			{
-				////////////////////////////////////////////////////////////////////
-				////////////////////////// page ////////////////////////////////////
-  				name: 'page2',
-  				elements: [
+  			// },
+  			// {
+			// 	////////////////////////////////////////////////////////////////////
+			// 	////////////////////////// page ////////////////////////////////////
+  			// 	name: 'page2',
+  			// 	elements: [
 
 						////////////////////////////////////////////////////////////
 						////////////////////////// section /////////////////////////
@@ -174,19 +191,20 @@ let partATrial = {
   						type: 'html',
   						html: `
   							<h3>Section OA - Open Questions A</h3>
-  							<p>Responses will be transcribed. Use the controls here to indicate which probes are used.</p>
-  							<p>Draw attention to the user's response to the previous likert item.</p>
+  							<p>Responses will be transcribed for this section.</p>
+  							<p>Use the controls here to indicate whether probes are used and which ones.</p>
+  							<p>Begin by drawing attention to the user's response to the previous likert item.</p>
   							`,
   					},
 						////////////////////////// section /////////////////////////
 						////////////////////////////////////////////////////////////
 
-					{
-						type: 'text',
-						name: 'levelForLA5',
-						title: 'Level from Likert LA5 (rules would/did help)',
-						maxlength: 10,
-					},  
+					// {
+					// 	type: 'text',
+					// 	name: 'levelForLA5',
+					// 	title: 'Level from Likert LA5 (rules would/did help)',
+					// 	maxlength: 10,
+					// },  
 
 						// --------------------------------------------------------
 					{
@@ -198,7 +216,7 @@ let partATrial = {
 					},
 					{
 						type: 'radiogroup',
-						title: "Probe OA1?", 
+						title: "OA1 probe further?", 
 						name: 'probe_OA1_YN', 
 						choices: [
 							'Yes',
@@ -213,7 +231,7 @@ let partATrial = {
 						name: 'probe_OA1_elements',
 						visibleIf: '{probe_OA1_YN} = "Yes"',
 						choices: [
-							'Would it be different if there were more/fewer suggestions? How?',
+							'[ncr] Would it be different if there were more/fewer suggestions? How?',
 							'[AI] What do you think of the quality of the suggestions?',
 							'[AI] Was there always a correct suggestion, in your opinion?',
 							'Would you expect answers like these if you were to search online?',
@@ -227,12 +245,10 @@ let partATrial = {
 						type: 'html',
 						html: 'OA2 - On the whole, what was it like for you doing these tasks?',
 						description: 'guidance',
-						// name: 'notSaved',
-						// choices: [],
 					},
 					{
 						type: 'radiogroup',
-						title: "Probe OA2?", 
+						title: "OA2 probe further?", 
 						name: 'probe_OA2_YN', 
 						choices: [
 							'Yes',
@@ -243,14 +259,12 @@ let partATrial = {
 					{
 						type: 'html',
 						html: `
-							<p>Probes OA2</p>
+							<p>OA2 Probes</p>
 							<p>(Show gallery) Here are all the tasks. Can you recall any positive or negative experiences?</p>
 							<p>Are there any tasks that come to mind? Can we look at them?</p>
 							`,
 						description: 'Show the full gallery and scroll left and right to show the set of thumbnails',
 						visibleIf: '{probe_OA2_YN} = "Yes"',
-						// name: 'notSaved',
-						// choices: [],
 					},
 					{
 						type: 'text',
@@ -280,15 +294,21 @@ let partATrial = {
 					}
   				]
 
-  			},
-  		]
+  			// },
+  		// ]
 
 	},    
     data: {
         collect: true, 
     },
     on_load: function() {
-        setFavicon();
+    	let userEnteredTid = 'wcr';
+        showStudyArm(userEnteredTid);
+        if ( userEnteredTid == 'wcr' ) {
+	        updateTextNodeByQRef('LA5', 'LA5 - Assistance from AI suggestions helped');
+	        // getControlByTitle('OA1 probe further?');
+	        updateProbesOnRadioChange('OA1 probe further?', 'Yes');
+        };
     },
 };
 timeline.push(partATrial);
@@ -333,7 +353,7 @@ let partBTrial = {
 					},		
 					{
 						type: 'radiogroup',
-						title: "Probe OB1?", 
+						title: "OB1 probe further?", 
 						name: 'probe_OB1_YN', 
 						choices: [
 							'Yes',
@@ -343,7 +363,7 @@ let partBTrial = {
 					},  
 					{
 						type: 'text',
-						name: 'TaskNosForOB1',
+						name: 'OB1TaskNos',
 						title: 'Task numbers for OB1 positive/negative experience',
 						maxlength: 10,
 						visibleIf: '{probe_OB1_YN} = "Yes"',
@@ -370,7 +390,7 @@ let partBTrial = {
 					},
 					{
 						type: 'radiogroup',
-						title: "Probe OB2?", 
+						title: "OB2 probe further?", 
 						name: 'probe_OB2_YN', 
 						choices: [
 							'Yes',
@@ -388,7 +408,7 @@ let partBTrial = {
 					},
 					{
 						type: 'text',
-						name: 'TaskNosForOB2',
+						name: 'OB2TaskNos',
 						title: 'Task numbers for OB2 longer/shorter time to do',
 						maxlength: 10,
 						visibleIf: '{probe_OB2_YN} = "Yes"',
@@ -414,7 +434,9 @@ let partBTrial = {
         collect: true, 
     },
     on_load: function() {
-        setFavicon();
+        console.log('on load B');
+        // hideQuestionByQRef('OB1');
+        // console.log('userEnteredTid', userEnteredTid);
     },
 };
 timeline.push(partBTrial);
@@ -451,13 +473,13 @@ let partCTrial = {
 			},
 			{
 				type: 'text',
-				name: 'TaskNosForOC1',
+				name: 'OC1TaskNos',
 				title: 'Task numbers for OC1 faster task completion',
 				maxlength: 10,
 			},  
 			{
 				type: 'radiogroup',
-				title: "Probe OC1?", 
+				title: "OC1 probe further?", 
 				name: 'probe_OC1_YN', 
 				choices: [
 					'Yes',
@@ -474,8 +496,8 @@ let partCTrial = {
 				choices: [
 					'Was it just an easier problem?', 
 					'If it was instant recognition, how do you think that worked?',
-					'Were the candidate rules helpful?',
-					'Were there any candidate rules that were close but wrong?',
+					'[AI] Were the candidate rules helpful?',
+					'Are there any candidate rules that are close but wrong?',
 					'Did you feel like you became more familiar with the way the tasks worked? Did you get help on this one?',
 				],
 				showOtherItem: true,
@@ -497,13 +519,13 @@ let partCTrial = {
 			},
 			{
 				type: 'text',
-				name: 'TaskNosForOC2',
+				name: 'OC2TaskNos',
 				title: 'Task numbers for OC2 slower task completion',
 				maxlength: 10,
 			},  
 			{
 				type: 'radiogroup',
-				title: "Probe OC2?", 
+				title: "OC2 probe further?", 
 				name: 'probe_OC2_YN', 
 				choices: [
 					'Yes',
@@ -520,9 +542,10 @@ let partCTrial = {
 				choices: [
 					'Was it just a harder problem?',
 					'How many different ideas do you think you went through - even momentarily?',
-					'Were the candidate rules not helpful?',
-					'Would these candidate rules have been helpful?',
-					'Were the candidate rules all wrong? Did you feel like it was a new kind of problem?',
+					'[ncr] Would these candidate rules have been helpful?',
+					'[AI] Were the candidate rules not helpful?',
+					'[AI] Were the candidate rules all wrong?', 
+					'Did you feel like it was a new kind of problem?',
 					'Was it a longer or more tricky rule to write out?',
 					'Did something else happen (eg, interruption)?',
 				],
@@ -542,7 +565,7 @@ let partCTrial = {
 			},
 			{
 				type: 'radiogroup',
-				title: "Probe OC3?", 
+				title: "OC3 probe further?", 
 				name: 'probe_OC3_YN', 
 				choices: [
 					'Yes',
@@ -557,9 +580,9 @@ let partCTrial = {
 				name: 'OC3_probes',
 				visibleIf: '{probe_OC3_YN} = "Yes"',
 				choices: [
-					'Are these suggested rules helpful here?',
+					'(show rules) Are these suggested rules helpful here?',
 					'(show rules) How are these helpful or unhelpful?',
-					'Are these AI suggestions reliable?',
+					'(show rules) Are these AI suggestions reliable?',
 					'Are you concerned that AI suggestions might be a waste of time?',
 				],
 				showOtherItem: true,
@@ -579,13 +602,13 @@ let partCTrial = {
 			},
 			{
 				type: 'text',
-				name: 'TaskNosForOC4',
+				name: 'OC4TaskNos',
 				title: 'Task numbers for OC4 Skip button sub-gallery',
 				maxlength: 10,
 			},  
 			{
 				type: 'radiogroup',
-				title: "Probe OC4?", 
+				title: "OC4 probe further?", 
 				name: 'probe_OC4_YN', 
 				choices: [
 					'Yes',
@@ -600,11 +623,12 @@ let partCTrial = {
 				name: 'OC4_probes',
 				visibleIf: '{probe_OC4_YN} = "Yes"',
 				choices: [
-					'Was it just a harder problem? Did you feel like it was a new kind of problem?',
+					'Was it just a harder problem?',
+					'Did you feel like it was a new kind of problem?',
 					'How did you use the time (x seconds) before skipping?',
 					'How many different ideas do you think you went through - even momentarily?',
-					'Are the candidate rules not helpful?',
-					'Are the candidate rules all wrong?',
+					'[AI] Are the candidate rules not helpful?',
+					'(show rules) Are the candidate rules all wrong?',
 				],
 				showOtherItem: true,
 				required: true,			
@@ -622,13 +646,13 @@ let partCTrial = {
 			},
 			{
 				type: 'text',
-				name: 'TaskNosForOC5',
+				name: 'OC5TaskNos',
 				title: 'Task numbers for OC5 Timeout (Max) sub-gallery',
 				maxlength: 10,
 			},  
 			{
 				type: 'radiogroup',
-				title: "Probe OC5?", 
+				title: "OC5 probe further?", 
 				name: 'probe_OC5_YN', 
 				choices: [
 					'Yes',
@@ -644,10 +668,12 @@ let partCTrial = {
 				visibleIf: '{probe_OC5_YN} = "Yes"',
 				choices: [
 					'Did you feel like it was a new kind of problem?',
-					'Was it too technical? Too much counting involved?',
-					'Did you lose track? Too many different ideas to go through?',
+					'Was it too technical?',
+					'Was there too much counting involved?',
+					'Did you lose track - have too many different ideas to go through?',
 					'Was it just a much harder problem?',
-					'Are the candidate rules not helpful?',
+					'[AI] Are the candidate rules not helpful?',
+					'[ncr] Would these AI suggestions have helped?',
 				],
 				showOtherItem: true,
 				required: true,			
@@ -664,13 +690,13 @@ let partCTrial = {
 			},
 			{
 				type: 'text',
-				name: 'TaskNosForOC6',
+				name: 'OC6TaskNos',
 				title: 'Task numbers for OC6 Hard button sub-gallery',
 				maxlength: 10,
 			},  
 			{
 				type: 'radiogroup',
-				title: "Probe OC6?", 
+				title: "OC6 probe further?", 
 				name: 'probe_OC6_YN', 
 				choices: [
 					'Yes',
@@ -685,11 +711,11 @@ let partCTrial = {
 				name: 'OC6_probes',
 				visibleIf: '{probe_OC6_YN} = "Yes"',
 				choices: [
-					'[wAI] [incorrect/skip/timeout] Were the AI rules all wrong?',
-					'[wAI] [correct] Do you think the AI rules helped?',
+					'[AI] [incorrect/skip/timeout] Were the AI rules all wrong?',
+					'[AI] [correct] Do you think the AI rules helped?',
 					'Did they make a decisive difference?',
-					'[nAI] [incorrect/skip/timeout] Would these AI rules have helped?',
-					'[nAI] [correct] Do you think the AI rules would have helped? How?',
+					'[ncr] [incorrect/skip/timeout] Would these AI rules have helped?',
+					'[ncr] [correct] Do you think the AI rules would have helped? How?',
 					'[correct] [show their UQ timings] What do you think about these timing comparisons?',
 					'[skipped] [show their LQ timings] What do you think about these timing comparisons?',
 				],
@@ -708,7 +734,7 @@ let partCTrial = {
 			},
 			{
 				type: 'radiogroup',
-				title: "Probe OC7?", 
+				title: "OC7 probe further?", 
 				name: 'probe_OC7_YN', 
 				choices: [
 					'Yes',
@@ -725,7 +751,8 @@ let partCTrial = {
 				choices: [
 					'Would you have just kept on trying for much longer?',
 					'Would it make little difference?',
-					'Did you use the candidate rules to save time?',
+					'[AI] Did you use the candidate rules to save time?',
+					'[ncr] Would having the candidate rules save time?',
 					'Did the time pressure distract from your focus?',
 					'Did the time pressure add to your focus?',
 				],
@@ -738,8 +765,24 @@ let partCTrial = {
 
 
 		]
-	}
+	},
+    data: {
+        collect: true, 
+    },
+    on_load: function() {
+        console.log('on load C');
+        // getQuestionDivsByQRef('OC7');
+        // hideQuestionByQRef('OC7');
+        console.log('userEnteredTid', userEnteredTid);
+        updateProbesOnRadioChange('OC1 probe further?', 'Yes');
+        updateProbesOnRadioChange('OC2 probe further?', 'Yes');
+        updateProbesOnRadioChange('OC5 probe further?', 'Yes');
+        updateProbesOnRadioChange('OC6 probe further?', 'Yes');
+        updateProbesOnRadioChange('OC7 probe further?', 'Yes');
+    },	
 }
+timeline.push(partCTrial);
+
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////
 //////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -760,24 +803,24 @@ let partDTrial = {
 				// --------------------------------------------------------
 			{
 				type: 'rating',
-				name: 'likert_LD1n',
-				title: 'LD1n - Coming up with ideas for possible rules',
+				name: 'likert_LD1',
+				title: 'LD1 - Coming up with ideas for possible rules',
 				// description: 'descr.',
 				minRateDescription: 'Extremely Easy',
 				maxRateDescription: 'Extremely Difficult',
 				displayMode: 'buttons',
 				rateValues: [1,2,3,4,5,6,7,8,9,10]
 			}, 
-			{
-				type: 'rating',
-				name: 'likert_LD1w',
-				title: 'LD1w - Interpreting the rules provided by the AI',
-				// description: 'descr.',
-				minRateDescription: 'Extremely Easy',
-				maxRateDescription: 'Extremely Difficult',
-				displayMode: 'buttons',
-				rateValues: [1,2,3,4,5,6,7,8,9,10]
-			}, 
+			// {
+			// 	type: 'rating',
+			// 	name: 'likert_LD1w',
+			// 	title: 'LD1w - Interpreting the rules provided by the AI',
+			// 	// description: 'descr.',
+			// 	minRateDescription: 'Extremely Easy',
+			// 	maxRateDescription: 'Extremely Difficult',
+			// 	displayMode: 'buttons',
+			// 	rateValues: [1,2,3,4,5,6,7,8,9,10]
+			// }, 
 			{
 				type: 'rating',
 				name: 'likert_LD2',
@@ -844,10 +887,17 @@ let partDTrial = {
         collect: true, 
     },
     on_load: function() {
-        setFavicon();
-    },
+        // if ( userEnteredTid == 'wcr' ) {
+        // 	hideQuestionByQRef('LD1n');
+        // } else if ( userEnteredTid == 'ncr' ) {
+        // 	hideQuestionByQRef('LD1w');
+        // }
+        if ( userEnteredTid == 'wcr' ) {
+	        updateTextNodeByQRef('LD1', 'LD1 - Interpreting the rules provided by the AI');
+        };
+    }
 };
-timeline.push(partCTrial);
+timeline.push(partDTrial);
 
 
 
