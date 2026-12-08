@@ -185,3 +185,16 @@ function updateCheckboxOptionsByRadioTitle(title) {
     // console.log('boo');    
 }
 
+
+function addLikertStyles() {
+    const radioDivs = document.querySelectorAll('.sd-rating');
+    const fieldSet = radioDivs[0].firstChild;
+    const lkertEls = fieldSet.querySelectorAll('input[type="radio"]');
+    console.log('lkertEls', lkertEls);
+    // console.log('fieldSet', fieldSet);
+    // console.log('radioDivs', radioDivs);
+
+    fieldSet.classList.add('likert-container');
+    lkertEls.classList.add('sd-rating__item');
+
+}

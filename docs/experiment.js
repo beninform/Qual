@@ -302,6 +302,7 @@ let partATrial = {
         collect: true, 
     },
     on_load: function() {
+    	addLikertStyles();
     	let userEnteredTid = 'wcr';
         showStudyArm(userEnteredTid);
         if ( userEnteredTid == 'wcr' ) {
