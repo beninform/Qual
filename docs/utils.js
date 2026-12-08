@@ -194,7 +194,11 @@ function addLikertStyles() {
     // console.log('fieldSet', fieldSet);
     // console.log('radioDivs', radioDivs);
 
-    fieldSet.classList.add('likert-container');
-    lkertEls.classList.add('sd-rating__item');
-
+    radioDivs.forEach(rDiv => {
+        rDiv.classList.add('likert-scale');
+        let lkrtEls = rDiv.querySelectorAll('input[type="radio"]');
+        lkrtEls.forEach(e => {
+            e.classList.add('sd-rating__item');
+        })
+    })
 }
