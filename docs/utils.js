@@ -130,17 +130,17 @@ function updateProbesOnRadioChange(title, option_value) {
     let QRef = title.slice(0,4).trim();
     let probesTitle = QRef + ' Probes';
 
-        btnOptn.addEventListener("click", () => {
-            if (btnOptn.checked) {
-                // console.log('btnOptn.value', btnOptn.value);
-                waitForElement(probesTitle).then((element) => {
-                    // console.log('element exists', element);
-                    updateCheckboxOptionsByRadioTitle(title);
-                });
-            } else {
-                console.log('not checked');
-            }
-                });
+    btnOptn.addEventListener("click", () => {
+        if (btnOptn.checked) {
+            // console.log('btnOptn.value', btnOptn.value);
+            waitForElement(probesTitle).then((element) => {
+                // console.log('element exists', element);
+                updateCheckboxOptionsByRadioTitle(title);
+            });
+        } else {
+            console.log('not checked');
+        }
+    });
 }
 
 
@@ -187,6 +187,7 @@ function updateCheckboxOptionsByRadioTitle(title) {
 
 
 function addLikertStyles() {
+    // not used - css instead
     const radioDivs = document.querySelectorAll('.sd-rating');
     const fieldSet = radioDivs[0].firstChild;
     const lkertEls = fieldSet.querySelectorAll('input[type="radio"]');

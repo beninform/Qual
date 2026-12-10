@@ -42,7 +42,9 @@
     display: none;
 }
 
-
+.sd-body {
+    max-width: 1100px !important;
+}
 
 /* from phuoc review styling */
 
